@@ -40,6 +40,8 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
 import java.time.Duration;
@@ -543,6 +545,28 @@ public abstract class AbstractRssReader<C extends Channel, I extends Item> {
      */
     public Stream<I> read(InputStream inputStream) {
         Objects.requireNonNull(inputStream, "Input stream must not be null");
+        return read("", inputStream);
+    }
+
+    /**
+     * Read RSS feed from a local file.
+     * @param filePath path to the RSS feed file.
+     * @return Stream of items
+     * @throws IOException Fail to read file or its content
+     */
+    public Stream<I> readFromFile(Path filePath) throws IOException {
+        Objects.requireNonNull(filePath, "File path must not be null");
+        return read(filePath.toString(), Files.newInputStream(filePath));
+    }
+
+    /**
+     * Read RSS feed from XML string content.
+     * @param xml XML string containing the RSS feed.
+     * @return Stream of items
+     */
+    public Stream<I> readFromString(String xml) {
+        Objects.requireNonNull(xml, "XML string must not be null");
+        var inputStream = new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8));
         return read("", inputStream);
     }
 

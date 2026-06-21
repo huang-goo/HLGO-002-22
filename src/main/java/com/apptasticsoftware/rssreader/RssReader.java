@@ -26,7 +26,10 @@ package com.apptasticsoftware.rssreader;
 import com.apptasticsoftware.rssreader.internal.ChannelImpl;
 import com.apptasticsoftware.rssreader.internal.ItemImpl;
 
+import java.io.IOException;
 import java.net.http.HttpClient;
+import java.nio.file.Path;
+import java.util.stream.Stream;
 
 /**
  * Class for reading RSS (Rich Site Summary) and Atom types of web feeds.
@@ -56,6 +59,27 @@ public class RssReader extends AbstractRssReader<Channel, Item> {
     @Override
     protected Item createItem(DateTimeParser dateTimeParser) {
         return new ItemImpl(dateTimeParser);
+    }
+
+    /**
+     * Read RSS feed from a local file.
+     * @param filePath path to the RSS feed file.
+     * @return Stream of items
+     * @throws IOException Fail to read file or its content
+     */
+    @Override
+    public Stream<Item> readFromFile(Path filePath) throws IOException {
+        return super.readFromFile(filePath);
+    }
+
+    /**
+     * Read RSS feed from XML string content.
+     * @param xml XML string containing the RSS feed.
+     * @return Stream of items
+     */
+    @Override
+    public Stream<Item> readFromString(String xml) {
+        return super.readFromString(xml);
     }
 
 }
